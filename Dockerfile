@@ -6,6 +6,7 @@ FROM debian:stable-slim
 ARG TARGETARCH
 
 # Set up APT repos (Docker, GitHub CLI) and install base packages in one layer.
+# libatomic1: the prebuilt Node that pyright's pip package downloads (Node 26) needs it.
 # Helm is installed as a binary below — baltocdn.com has HTTP/2 issues under QEMU.
 RUN apt-get update && \
   apt-get install --no-install-recommends -y \
@@ -32,6 +33,7 @@ RUN apt-get update && \
     iputils-ping \
     pipx \
     gawk \
+    libatomic1 \
     gh \
   && \
   apt-get clean && rm -rf /var/lib/apt/lists/*
